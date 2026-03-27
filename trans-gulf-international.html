@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trans Gulf International Business SPC | Muscat, Oman</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-dark: #0d4a3e;
+    --teal-mid: #1a7a62;
+    --teal-light: #29a882;
+    --teal-pale: #e0f5ef;
+    --gold: #c9901d;
+    --gold-light: #f0c44e;
+    --sand: #f7f3ed;
+    --charcoal: #1e2a24;
+    --text-muted: #5a6b63;
+    --white: #ffffff;
+    --border: #d8e6e0;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(13,74,62,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    background: var(--white);
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(13,74,62,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--white); letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .nav-logo-text span:last-child {
+    font-size: 11px; color: var(--gold-light);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none; font-size: 14px;
+    font-weight: 400; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--white) !important;
+    padding: 8px 20px; border-radius: 6px;
+    font-weight: 500 !important; font-size: 13px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--charcoal) !important; }
+
+  .nav-toggle { display: none; cursor: pointer; background: none; border: none; }
+  .nav-toggle span {
+    display: block; width: 22px; height: 2px;
+    background: var(--white); margin: 5px 0;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  .hero {
+    padding: 140px 5% 90px;
+    background: linear-gradient(135deg, var(--teal-dark) 0%, #0a3530 60%, #0d2e22 100%);
+    position: relative; overflow: hidden;
+    min-height: 92vh;
+    display: flex; align-items: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(41,168,130,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,144,29,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-pattern {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 45%; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--gold) 0, var(--gold) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 28px 28px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 660px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,144,29,0.18);
+    border: 1px solid rgba(201,144,29,0.4);
+    color: var(--gold-light);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .hero p {
+    font-size: 17px; color: rgba(255,255,255,0.72);
+    max-width: 540px; margin-bottom: 40px;
+    font-weight: 300; line-height: 1.8;
+  }
+
+  .hero-ctas {
+    display: flex; flex-wrap: wrap; gap: 14px;
+  }
+
+  .btn-primary {
+    display: inline-block; padding: 14px 30px;
+    background: var(--gold); color: var(--white);
+    text-decoration: none; border-radius: 8px;
+    font-weight: 500; font-size: 15px;
+    transition: all 0.25s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light); color: var(--charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,144,29,0.35);
+  }
+
+  .btn-secondary {
+    display: inline-block; padding: 14px 30px;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.35);
+    text-decoration: none; border-radius: 8px;
+    font-weight: 400; font-size: 15px;
+    transition: all 0.25s; cursor: pointer;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.7);
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 48px; left: 5%; right: 5%;
+    display: flex; gap: 40px; z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 32px;
+  }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat strong {
+    font-size: 30px; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+  }
+  .hero-stat span { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* ─── SECTION BASE ────────────────────────────────── */
+  .section { padding: 90px 5%; }
+  .section-sand { background: var(--sand); }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 500;
+    color: var(--teal-light); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 0 0 32px; height: 1px;
+    background: var(--teal-light);
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 40px);
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--text-muted);
+    max-width: 560px; line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .section-header { margin-bottom: 56px; }
+
+  /* ─── ABOUT ───────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--teal-dark);
+    border-radius: var(--radius);
+    padding: 40px;
+    color: var(--white);
+  }
+
+  .about-card h3 {
+    font-size: 22px; color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  .about-card p {
+    font-size: 15px; color: rgba(255,255,255,0.75);
+    line-height: 1.8; font-weight: 300;
+  }
+
+  .about-accent {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 140px; height: 140px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0.12;
+    z-index: -1;
+  }
+
+  .about-text h2 { margin-bottom: 20px; }
+
+  .about-text p {
+    font-size: 16px; color: var(--text-muted);
+    line-height: 1.9; margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 32px;
+  }
+
+  .value-item {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+
+  .value-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--teal-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .value-item h4 { font-size: 14px; font-weight: 500; margin-bottom: 2px; font-family: 'DM Sans', sans-serif; }
+  .value-item p { font-size: 12px; color: var(--text-muted); margin: 0; }
+
+  /* ─── PRODUCTS ────────────────────────────────────── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal-mid), var(--teal-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-icon {
+    width: 52px; height: 52px;
+    background: var(--teal-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+
+  .product-card h3 {
+    font-size: 18px; margin-bottom: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  .product-card p {
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.75; margin-bottom: 16px;
+  }
+
+  .product-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-size: 11px; padding: 3px 10px;
+    background: var(--teal-pale);
+    color: var(--teal-dark);
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ─── WHY US ──────────────────────────────────────── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 36px 24px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .why-num {
+    font-size: 42px; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: var(--teal-mid);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .why-card h4 {
+    font-size: 15px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 8px;
+  }
+
+  .why-card p {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+  }
+
+  /* ─── ARABIC ──────────────────────────────────────── */
+  .arabic-section {
+    background: var(--teal-dark);
+    padding: 80px 5%;
+    color: var(--white);
+    direction: rtl;
+    text-align: right;
+  }
+
+  .arabic-section .section-label {
+    color: var(--gold-light);
+    justify-content: flex-end;
+  }
+  .arabic-section .section-label::after { display: none; }
+  .arabic-section .section-label::before {
+    content: '';
+    flex: 0 0 32px; height: 1px;
+    background: var(--gold-light);
+    order: 1;
+  }
+
+  .arabic-section .section-title { color: var(--white); }
+  .arabic-section .section-sub { color: rgba(255,255,255,0.65); max-width: 100%; }
+
+  .arabic-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    margin-top: 48px;
+  }
+
+  .ar-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .ar-card h3 {
+    font-size: 18px; font-family: 'DM Sans', sans-serif;
+    color: var(--gold-light); margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .ar-card p {
+    font-size: 15px; color: rgba(255,255,255,0.7);
+    line-height: 2; font-weight: 300;
+  }
+
+  /* ─── CONTACT ─────────────────────────────────────── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  }
+
+  .contact-info h3 {
+    font-size: 20px; margin-bottom: 28px;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .contact-item-icon {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: var(--teal-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .contact-item h4 {
+    font-size: 13px; color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400; margin-bottom: 2px;
+  }
+
+  .contact-item p {
+    font-size: 15px; font-weight: 500; line-height: 1.5;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-group label {
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--charcoal);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--teal-mid);
+    box-shadow: 0 0 0 3px rgba(26,122,98,0.12);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    padding: 14px 32px;
+    background: var(--teal-dark);
+    color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    align-self: flex-start;
+  }
+  .form-submit:hover {
+    background: var(--teal-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(13,74,62,0.25);
+  }
+
+  #form-success {
+    display: none;
+    background: var(--teal-pale);
+    border: 1px solid var(--teal-light);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 14px; color: var(--teal-dark);
+    text-align: center;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 5% 32px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+
+  .footer-brand h3 {
+    font-size: 18px; color: var(--white);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+  }
+  .footer-brand p {
+    font-size: 13px; line-height: 1.75; max-width: 320px;
+  }
+
+  .footer-col h4 {
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    color: rgba(255,255,255,0.8); margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 13px; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    font-size: 12px;
+  }
+
+  .footer-bottom span { color: rgba(255,255,255,0.35); }
+
+  /* ─── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .arabic-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--teal-dark); padding: 20px 5%; gap: 16px; }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .about-values { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding-bottom: 160px; }
+  }
+
+  /* ─── WHATSAPP BUTTON ────────────────────────────── */
+  .wa-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: wa-pop 0.5s cubic-bezier(.34,1.56,.64,1) 1.2s both;
+  }
+  .wa-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 8px 32px rgba(37,211,102,0.55);
+  }
+  @keyframes wa-pop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .wa-btn svg { width: 32px; height: 32px; fill: #fff; }
+
+  .wa-tooltip {
+    position: fixed; bottom: 38px; right: 100px; z-index: 9998;
+    background: var(--charcoal); color: #fff;
+    font-size: 13px; font-weight: 400;
+    padding: 8px 14px; border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transform: translateX(6px);
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .wa-tooltip::after {
+    content: '';
+    position: absolute; top: 50%; right: -6px;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-right: none;
+    border-left-color: var(--charcoal);
+  }
+  .wa-btn:hover ~ .wa-tooltip {
+    opacity: 1; transform: translateX(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">TG</div>
+    <div class="nav-logo-text">
+      <span>Trans Gulf International</span>
+      <span>Business SPC · Muscat, Oman</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Plastic Recycling &amp; Trading · Est. Muscat, Oman</div>
+    <h1>Transforming <em>Plastic Waste</em> into Value</h1>
+    <p>Trans Gulf International Business SPC is a leading plastic recycling and trading company in the Sultanate of Oman. We reprocess industrial plastic waste into high-quality recycled granules (Dana), supporting a sustainable circular economy across the Gulf.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">Our Products</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <strong>PP/PE</strong>
+      <span>Polypropylene &amp; Polyethylene</span>
+    </div>
+    <div class="hero-stat">
+      <strong>HDPE</strong>
+      <span>High-Density Polyethylene</span>
+    </div>
+    <div class="hero-stat">
+      <strong>PVC/PC</strong>
+      <span>PVC &amp; Polycarbonate</span>
+    </div>
+    <div class="hero-stat">
+      <strong>Oman</strong>
+      <span>GCC &amp; International Supply</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-card">
+        <h3>Who We Are</h3>
+        <p>Trans Gulf International Business SPC is a registered company in Muscat, Sultanate of Oman (SPC – Sole Proprietorship Company). We specialize in the collection, reprocessing, and trading of industrial plastic waste, converting it into premium quality recycled Dana (granules) for use by manufacturers and end users across Oman and the wider GCC region.</p>
+        <br>
+        <p>We are also a trading company supplying a wide range of industrial products to end users, bridging the gap between global suppliers and local Omani businesses.</p>
+      </div>
+      <div class="about-accent"></div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Built on Sustainability &amp; Quality</h2>
+      <p>Our mission is to reduce plastic industrial waste by giving it a second life. Through advanced reprocessing technology, we transform post-industrial plastic into high-quality recycled material that helps manufacturers produce quality products while reducing their raw material costs.</p>
+      <p>Based in Muscat, we understand the needs of the Omani market and are committed to responsible recycling practices aligned with Oman's Vision 2040 sustainability goals.</p>
+
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-icon">♻️</div>
+          <div>
+            <h4>Circular Economy</h4>
+            <p>Waste-to-resource model</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✅</div>
+          <div>
+            <h4>Quality Assurance</h4>
+            <p>Consistent material grades</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🌍</div>
+          <div>
+            <h4>Sustainability</h4>
+            <p>Aligned with Oman Vision 2040</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <div>
+            <h4>Trusted Trading</h4>
+            <p>Wide industrial supply network</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section section-sand" id="products">
+  <div class="section-header">
+    <div class="section-label">Products</div>
+    <h2 class="section-title">Recycled Plastic Materials</h2>
+    <p class="section-sub">We reprocess plastic industrial waste into quality recycled Dana (granules) across a range of polymer types. All materials are tested for consistency and suitable for manufacturing end products.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">🔵</div>
+      <h3>PP Recycled Dana</h3>
+      <p>Reprocessed Polypropylene granules from industrial waste. Suitable for injection molding, packaging, and automotive parts manufacturing.</p>
+      <div class="product-tags">
+        <span class="tag">Polypropylene</span>
+        <span class="tag">Injection Grade</span>
+        <span class="tag">Packaging</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🟢</div>
+      <h3>PE Recycled Dana</h3>
+      <p>High-quality recycled Polyethylene including HDPE, LDPE, and LLDPE grades from post-industrial sources, reprocessed to consistent specifications.</p>
+      <div class="product-tags">
+        <span class="tag">HDPE</span>
+        <span class="tag">LDPE</span>
+        <span class="tag">LLDPE</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">⚪</div>
+      <h3>PVC Recycled Material</h3>
+      <p>Reprocessed PVC from industrial sources. Suitable for pipe manufacturing, profiles, and construction materials.</p>
+      <div class="product-tags">
+        <span class="tag">PVC</span>
+        <span class="tag">Rigid Grade</span>
+        <span class="tag">Construction</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🟠</div>
+      <h3>PC / Polycarbonate Regrind</h3>
+      <p>High-performance recycled Polycarbonate regrind including APEC PC and LEXAN PC grades with excellent impact strength properties.</p>
+      <div class="product-tags">
+        <span class="tag">Polycarbonate</span>
+        <span class="tag">APEC Grade</span>
+        <span class="tag">High Impact</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🔶</div>
+      <h3>Phenolic &amp; Engineering Plastics</h3>
+      <p>Phenolic Molding Compound (Bakelite Powder) and advanced engineering plastics including PEEK grade materials for specialized industrial uses.</p>
+      <div class="product-tags">
+        <span class="tag">Bakelite</span>
+        <span class="tag">PEEK</span>
+        <span class="tag">Engineering Grade</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🌿</div>
+      <h3>Biodegradable Resins</h3>
+      <p>100% biodegradable resin materials including 2013-Molding Grade resins and specialty bio-based plastics for sustainable product manufacturing.</p>
+      <div class="product-tags">
+        <span class="tag">Biodegradable</span>
+        <span class="tag">Eco-Friendly</span>
+        <span class="tag">Molding Grade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-sub">Beyond recycled materials, we provide end-to-end industrial trading and supply services to businesses across Oman and the Gulf.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+    <div style="padding:36px; background:var(--teal-pale); border-radius:var(--radius);">
+      <div style="font-size:36px; margin-bottom:16px;">🏭</div>
+      <h3 style="font-size:20px; margin-bottom:12px;">Plastic Waste Reprocessing</h3>
+      <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">We collect plastic industrial waste from factories and manufacturers, then reprocess it into high-quality recycled Dana (granules). Our process ensures consistent quality so end users can produce reliable finished products.</p>
+    </div>
+
+    <div style="padding:36px; background:var(--teal-pale); border-radius:var(--radius);">
+      <div style="font-size:36px; margin-bottom:16px;">📦</div>
+      <h3 style="font-size:20px; margin-bottom:12px;">Industrial Product Trading</h3>
+      <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">As a trading company, we supply a wide variety of industrial products to end users across Oman. Our trading network connects Omani businesses with quality products at competitive prices, covering multiple sectors and industries.</p>
+    </div>
+
+    <div style="padding:36px; background:var(--teal-pale); border-radius:var(--radius);">
+      <div style="font-size:36px; margin-bottom:16px;">🚢</div>
+      <h3 style="font-size:20px; margin-bottom:12px;">Import &amp; Export</h3>
+      <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">We facilitate the import and export of plastic raw materials and industrial products, leveraging Oman's strategic position as a Gulf trading hub. We serve buyers and suppliers across the GCC, Asia, and Europe.</p>
+    </div>
+
+    <div style="padding:36px; background:var(--teal-pale); border-radius:var(--radius);">
+      <div style="font-size:36px; margin-bottom:16px;">🔍</div>
+      <h3 style="font-size:20px; margin-bottom:12px;">Material Sourcing &amp; Procurement</h3>
+      <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">We help manufacturers source the right plastic raw materials for their production needs — from standard commodity resins to specialty engineering plastics — with reliable supply, competitive pricing, and consistent quality.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-sand" id="why-us">
+  <div class="section-header">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Our Commitment to You</h2>
+    <p class="section-sub">We combine local market expertise with a broad product range and a genuine commitment to sustainable recycling.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">♻</div>
+      <h4>Circular Economy Focus</h4>
+      <p>We turn waste into value, helping your business reduce raw material costs while contributing to a cleaner Oman.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">🇴🇲</div>
+      <h4>Local Omani Business</h4>
+      <p>Registered and based in Muscat, we understand local regulations, logistics, and the needs of the Omani market.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">✔</div>
+      <h4>Consistent Quality</h4>
+      <p>All reprocessed Dana is tested to ensure consistent material properties, so your production runs smoothly.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">⚡</div>
+      <h4>Reliable Supply Chain</h4>
+      <p>Our established network of suppliers and logistics partners ensures reliable, on-time delivery across the GCC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARABIC SECTION -->
+<section class="arabic-section" id="arabic">
+  <div class="section-label">نبذة عنا</div>
+  <h2 class="section-title" style="font-size:clamp(26px,3.5vw,38px); margin-bottom:12px;">شركة ترانس خليج الدولية للأعمال ش.ش.و</h2>
+  <p class="section-sub">شركة عُمانية متخصصة في إعادة تدوير النفايات البلاستيكية الصناعية وتجارة المواد الخام</p>
+
+  <div class="arabic-grid">
+    <div class="ar-card">
+      <h3>من نحن</h3>
+      <p>نحن شركة عُمانية مسجلة في مسقط، متخصصة في إعادة تدوير وتجارة النفايات البلاستيكية الصناعية. نقوم بمعالجة وإعادة تصنيع النفايات البلاستيكية لإنتاج دانة (حبيبات) بلاستيكية عالية الجودة، مما يُتيح للمصنعين تصنيع منتجات متميزة بتكاليف أقل.</p>
+    </div>
+
+    <div class="ar-card">
+      <h3>منتجاتنا وخدماتنا</h3>
+      <p>نوفر مجموعة واسعة من الدانة البلاستيكية المعاد تصنيعها، تشمل: PP، PE، HDPE، LDPE، PVC، وPC. كما نعمل كشركة تجارية لتوريد المنتجات الصناعية المتنوعة للمستخدمين النهائيين في سلطنة عُمان ودول الخليج.</p>
+    </div>
+
+    <div class="ar-card">
+      <h3>رؤيتنا</h3>
+      <p>نؤمن بأن النفايات البلاستيكية ليست نهاية دورة حياة المادة، بل هي بداية جديدة. رؤيتنا هي بناء اقتصاد دائري مستدام يحمي البيئة العُمانية ويدعم أهداف رؤية عُمان 2040 التنموية.</p>
+    </div>
+
+    <div class="ar-card">
+      <h3>تواصل معنا</h3>
+      <p>يسعدنا تلقي استفساراتكم وطلباتكم. فريقنا جاهز لمساعدتكم في الحصول على المواد البلاستيكية المناسبة لاحتياجاتكم الإنتاجية، مع ضمان الجودة والتسليم في الوقت المحدد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div class="section-label">Contact Us</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-sub">Whether you're looking to buy recycled plastic materials, sell industrial plastic waste, or partner with us — we'd love to hear from you.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Muscat, Sultanate of Oman</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <h4>Email Address</h4>
+            <p><a href="mailto:tgimanager4@gmail.com" style="color:var(--teal-mid);text-decoration:none;">tgimanager4@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <h4>Mobile Number</h4>
+            <p><a href="tel:+96897813849" style="color:var(--teal-mid);text-decoration:none;">+968 97813849</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🏢</div>
+          <div>
+            <h4>Company Registration No.</h4>
+            <p>1481890 &nbsp;·&nbsp; SPC – Sole Proprietorship</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div>
+            <h4>Region</h4>
+            <p>Oman &amp; GCC Countries</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📦</div>
+          <div>
+            <h4>Sectors Served</h4>
+            <p>Plastic Manufacturing, Packaging, Construction, Automotive, Agriculture</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form" id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Ahmed">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Al-Rashidi">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" placeholder="Your Company LLC">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="info@company.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+968 XXXX XXXX">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inquiry">Inquiry Type</label>
+          <select id="inquiry">
+            <option value="">Select an option...</option>
+            <option>Buy Recycled Plastic Dana</option>
+            <option>Sell Plastic Industrial Waste</option>
+            <option>Industrial Product Trading</option>
+            <option>Import / Export Inquiry</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your requirements — material type, quantity, grade, delivery location..."></textarea>
+        </div>
+
+        <button type="button" class="form-submit" onclick="submitForm()">Send Message →</button>
+
+        <div id="form-success">
+          ✅ Thank you for your message! Our team will contact you within 1–2 business days.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Trans Gulf International Business SPC</h3>
+      <p>A leading plastic recycling and industrial trading company based in Muscat, Sultanate of Oman. Transforming waste into value — for a cleaner, more sustainable Gulf.</p>
+      <div style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+        <a href="mailto:tgimanager4@gmail.com" style="color:rgba(255,255,255,0.55); font-size:13px; text-decoration:none; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:15px;">📧</span> tgimanager4@gmail.com
+        </a>
+        <a href="tel:+96897813849" style="color:rgba(255,255,255,0.55); font-size:13px; text-decoration:none; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:15px;">📞</span> +968 97813849
+        </a>
+        <span style="color:rgba(255,255,255,0.55); font-size:13px; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:15px;">🏢</span> Reg. No. 1481890
+        </span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Materials</h4>
+      <ul>
+        <li><a href="#products">PP Dana</a></li>
+        <li><a href="#products">PE / HDPE / LDPE</a></li>
+        <li><a href="#products">PVC</a></li>
+        <li><a href="#products">Polycarbonate (PC)</a></li>
+        <li><a href="#products">Engineering Plastics</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Trans Gulf International Business SPC · Reg. No. 1481890 · Muscat, Sultanate of Oman. All rights reserved.</span>
+    <span>Plastic Recycling &amp; Industrial Trading</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="wa-btn"
+   href="https://wa.me/96897813849?text=Hello%2C%20I%20am%20interested%20in%20your%20plastic%20recycling%20products%20and%20services."
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.347.632 4.545 1.733 6.44L2.667 29.333l7.12-1.706A13.267 13.267 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333S23.364 2.667 16 2.667Zm0 24c-2.197 0-4.243-.627-5.973-1.707l-.427-.253-4.227 1.013 1.04-4.107-.28-.44A10.613 10.613 0 0 1 5.333 16C5.333 10.12 10.12 5.333 16 5.333S26.667 10.12 26.667 16 21.88 26.667 16 26.667Zm5.813-7.947c-.32-.16-1.88-.92-2.173-1.027-.293-.107-.507-.16-.72.16-.213.32-.827 1.027-1.013 1.24-.187.213-.373.24-.693.08-.32-.16-1.347-.493-2.56-1.573-.947-.84-1.587-1.88-1.773-2.2-.187-.32-.02-.493.14-.653.144-.144.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.72-.987-2.36-.253-.613-.52-.533-.72-.547-.187-.013-.4-.013-.613-.013a1.2 1.2 0 0 0-.853.4c-.293.32-1.107 1.08-1.107 2.627s1.133 3.04 1.293 3.253c.16.213 2.227 3.387 5.387 4.747.747.32 1.333.507 1.787.653.747.24 1.427.2 1.96.12.6-.093 1.88-.773 2.147-1.507.267-.733.267-1.36.187-1.493-.08-.133-.293-.213-.613-.373Z"/>
+  </svg>
+</a>
+<div class="wa-tooltip">Chat with us on WhatsApp</div>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const links  = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => links.classList.remove('open'));
+  });
+
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      alert('Please fill in your name and email address.');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('form-success').scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('#contact-form input, #contact-form select, #contact-form textarea').forEach(el => el.value = '');
+  }
+</script>
+</body>
+</html>
